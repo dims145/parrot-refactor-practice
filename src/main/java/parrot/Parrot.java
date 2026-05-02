@@ -9,6 +9,18 @@ public class Parrot {
     private final double voltage;
     private final boolean isNailed;
 
+    public int getNumberOfCoconuts() {
+        return numberOfCoconuts;
+    }
+
+    public double getVoltage() {
+        return voltage;
+    }
+
+    public boolean isNailed() {
+        return isNailed;
+    }
+
     public Parrot(ParrotTypeEnum type, int numberOfCoconuts, double voltage, boolean isNailed) {
         this.type = type;
         this.numberOfCoconuts = numberOfCoconuts;
@@ -22,26 +34,13 @@ public class Parrot {
 
     private double temp(Parrot parrot) {
         return switch (type) {
-            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getSpeed(this);
-            case AFRICAN -> getASpeed(parrot.numberOfCoconuts);
+            case EUROPEAN, AFRICAN -> ParrotFactory.createParrotStrategy(type).getSpeed(this);
             case NORWEGIAN_BLUE -> getNBSpeed(parrot.isNailed, parrot.voltage);
         };
     }
 
     private double getNBSpeed(boolean isNailed, double voltage) {
-        return isNailed ? 0 : getBaseSpeed(voltage);
-    }
-
-    private double getASpeed(int numberOfCoconuts) {
-        return Math.max(0, getBaseSpeed() - getLoadFactor() * numberOfCoconuts);
-    }
-
-    private double getBaseSpeed(double voltage) {
-        return Math.min(24.0, voltage * getBaseSpeed());
-    }
-
-    private double getLoadFactor() {
-        return 9.0;
+        return isNailed ? 0 : Math.min(24.0, voltage * getBaseSpeed());
     }
 
     private double getBaseSpeed() {
@@ -50,8 +49,7 @@ public class Parrot {
 
     public String getCry() {
         return switch (type) {
-            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getCry(this);
-            case AFRICAN -> "Sqaark!";
+            case EUROPEAN, AFRICAN -> ParrotFactory.createParrotStrategy(type).getCry(this);
             case NORWEGIAN_BLUE -> getNBCry(this);
         };
     }
