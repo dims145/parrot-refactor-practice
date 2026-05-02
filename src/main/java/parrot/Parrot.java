@@ -1,5 +1,7 @@
 package parrot;
 
+import parrot.factory.ParrotFactory;
+
 public class Parrot {
 
     private final ParrotTypeEnum type;
@@ -20,7 +22,7 @@ public class Parrot {
 
     private double temp(Parrot parrot) {
         return switch (type) {
-            case EUROPEAN -> getBaseSpeed();
+            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getSpeed(this);
             case AFRICAN -> getASpeed(parrot.numberOfCoconuts);
             case NORWEGIAN_BLUE -> getNBSpeed(parrot.isNailed, parrot.voltage);
         };
@@ -48,7 +50,7 @@ public class Parrot {
 
     public String getCry() {
         return switch (type) {
-            case EUROPEAN -> "Sqoork!";
+            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getCry(this);
             case AFRICAN -> "Sqaark!";
             case NORWEGIAN_BLUE -> getNBCry(this);
         };
