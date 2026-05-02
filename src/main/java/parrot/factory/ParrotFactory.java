@@ -4,15 +4,14 @@ import parrot.ParrotTypeEnum;
 import parrot.contract.ParrotStrategy;
 import parrot.strategy.AfricanParrotStrategy;
 import parrot.strategy.EuropeanParrotStrategy;
+import parrot.strategy.NorwegianBlueParrotStrategy;
 
 public class ParrotFactory {
     public static ParrotStrategy createParrotStrategy(ParrotTypeEnum parrotType) {
-        if (ParrotTypeEnum.EUROPEAN.equals(parrotType)) {
-            return new EuropeanParrotStrategy();
-        } else if (ParrotTypeEnum.AFRICAN.equals(parrotType)) {
-            return new AfricanParrotStrategy();
-        } else
-
-        throw new IllegalArgumentException("Not implemented yet");
+        return switch (parrotType) {
+            case EUROPEAN -> new EuropeanParrotStrategy();
+            case AFRICAN -> new AfricanParrotStrategy();
+            case NORWEGIAN_BLUE -> new NorwegianBlueParrotStrategy();
+        };
     }
 }
