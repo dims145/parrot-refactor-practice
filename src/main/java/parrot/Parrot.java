@@ -1,5 +1,7 @@
 package parrot;
 
+import parrot.factory.ParrotFactory;
+
 public class Parrot {
     private final ParrotTypeEnum type;
     private final int numberOfCoconuts;
@@ -15,7 +17,7 @@ public class Parrot {
 
     public double getSpeed() {
         return switch (type) {
-            case EUROPEAN -> getBaseSpeed();
+            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getSpeed(voltage);
             case AFRICAN -> Math.max(0, getBaseSpeed() - getLoadFactor() * numberOfCoconuts);
             case NORWEGIAN_BLUE -> (isNailed) ? 0 : getBaseSpeed(voltage);
         };
@@ -23,7 +25,7 @@ public class Parrot {
 
     public String getCry() {
         return switch (type) {
-            case EUROPEAN -> "Sqoork!";
+            case EUROPEAN -> ParrotFactory.createParrotStrategy(type).getCry();
             case AFRICAN -> "Sqaark!";
             case NORWEGIAN_BLUE -> voltage > 0 ? "Bzzzzzz" : "...";
         };
