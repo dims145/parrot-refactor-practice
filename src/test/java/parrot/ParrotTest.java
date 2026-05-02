@@ -11,6 +11,7 @@ class ParrotTest {
         Parrot parrot = new Parrot(ParrotTypeEnum.EUROPEAN, 0, 0, false);
         assertEquals(12.0, parrot.getSpeed(), 0.0);
     }
+
     @Test
     void getSpeedOfAfricanParrot_With_One_Coconut() {
         Parrot parrot = new Parrot(ParrotTypeEnum.AFRICAN, 1, 0, false);
@@ -58,6 +59,7 @@ class ParrotTest {
         Parrot parrot = new Parrot(ParrotTypeEnum.AFRICAN, 1, 0, false);
         assertEquals("Sqaark!", parrot.getCry());
     }
+
     @Test
     void getCryOfNorwegianBlueHighVoltage() {
         Parrot parrot = new Parrot(ParrotTypeEnum.NORWEGIAN_BLUE, 0, 4, false);
