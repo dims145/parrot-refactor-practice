@@ -4,7 +4,7 @@ import parrot.contract.ParrotStrategy;
 
 public class EuropeanParrotStrategy extends BaseParrotStrategy implements ParrotStrategy {
     @Override
-    public double getSpeed(double voltage) {
+    public double getSpeed(double voltage, int numberOfCoconuts) {
         return getBaseSpeed();
     }
 
