@@ -3,7 +3,6 @@ package parrot;
 import parrot.factory.ParrotFactory;
 
 public class Parrot {
-
     private final ParrotTypeEnum type;
     private final int numberOfCoconuts;
     private final double voltage;
@@ -29,32 +28,10 @@ public class Parrot {
     }
 
     public double getSpeed() {
-        return temp(this);
-    }
-
-    private double temp(Parrot parrot) {
-        return switch (type) {
-            case EUROPEAN, AFRICAN -> ParrotFactory.createParrotStrategy(type).getSpeed(this);
-            case NORWEGIAN_BLUE -> getNBSpeed(parrot.isNailed, parrot.voltage);
-        };
-    }
-
-    private double getNBSpeed(boolean isNailed, double voltage) {
-        return isNailed ? 0 : Math.min(24.0, voltage * getBaseSpeed());
-    }
-
-    private double getBaseSpeed() {
-        return 12.0;
+        return ParrotFactory.createParrotStrategy(type).getSpeed(this);
     }
 
     public String getCry() {
-        return switch (type) {
-            case EUROPEAN, AFRICAN -> ParrotFactory.createParrotStrategy(type).getCry(this);
-            case NORWEGIAN_BLUE -> getNBCry(this);
-        };
-    }
-
-    private String getNBCry(Parrot parrot) {
-        return parrot.voltage > 0 ? "Bzzzzzz" : "...";
+        return ParrotFactory.createParrotStrategy(type).getCry(this);
     }
 }
